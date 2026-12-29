@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venniverse — Small worlds for a calmer mind</title>
+<meta name="description" content="Venniverse is forming. Small worlds for a calmer mind, by Praneeth Gandi.">
+<meta name="theme-color" content="#07090F">
+<meta property="og:title" content="Venniverse — Small worlds for a calmer mind">
+<meta property="og:description" content="Something is cooking behind this cover. By Praneeth Gandi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venniverse.com/">
+<meta property="og:image" content="https://venniverse.com/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://venniverse.com/share-card.png">
+<link rel="canonical" href="https://venniverse.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090F'/%3E%3Ccircle cx='34' cy='32' r='17' fill='%2305070C' stroke='%23E8A33D' stroke-width='2'/%3E%3Ctext x='45' y='22' font-size='16' fill='%23FFD68C'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#07090F; --ivory:#F2EAD9; --amber:#E8A33D; --amber-light:#FFD68C; --sage:#9FB8AD;
+    --rope-y:52%;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ink);color:var(--ivory);
+    font-family:Georgia,'Times New Roman',serif;
+    overflow:hidden;-webkit-font-smoothing:antialiased;
+  }
+  .stage{position:relative;height:100dvh;min-height:560px;overflow:hidden}
+  #stars{position:absolute;inset:0;width:100%;height:100%}
+  /* eclipse world, top right */
+  .world{
+    position:absolute;right:-9vmin;top:-11vmin;width:44vmin;height:44vmin;border-radius:50%;
+    background:#05070C;
+    box-shadow:-3vmin -2.4vmin 8vmin rgba(232,163,61,.5),-.6vmin -.4vmin 2vmin rgba(255,214,140,.9),
+               inset 1.6vmin 1.2vmin 4vmin rgba(232,163,61,.16);
+  }
+  .orbit{
+    position:absolute;right:-14vmin;top:-16vmin;width:54vmin;height:54vmin;border-radius:50%;
+    border:1px solid rgba(242,234,217,.13);
+  }
+  .orbit .star{
+    position:absolute;left:50%;top:-.55em;transform:translateX(-50%);
+    color:var(--amber-light);font-size:3.4vmin;background:none;border:0;cursor:pointer;
+    padding:.35em;line-height:1;font-family:inherit;
+    text-shadow:0 0 18px rgba(232,163,61,.95),0 0 44px rgba(232,163,61,.5);
+  }
+  .secret{
+    position:absolute;right:7vw;top:34dvh;z-index:7;text-align:right;pointer-events:none;
+    font-size:clamp(15px,2.2vw,19px);font-style:italic;color:var(--amber-light);
+    opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease;
+    text-shadow:0 0 18px rgba(232,163,61,.55);
+  }
+  .secret.show{opacity:1;transform:translateY(0)}
+  .hint{
+    position:absolute;left:0;right:0;bottom:16px;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.34em;
+    font-weight:700;color:rgba(7,9,15,.5);
+  }
+  .orbit.spin{animation:orbit 30s linear infinite}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  /* top half: words */
+  .words{position:relative;z-index:2;padding:8dvh 7vw 0;max-width:880px}
+  .domain{
+    font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.36em;color:var(--sage);
+  }
+  h1{margin-top:5dvh;font-size:clamp(42px,8vw,88px);line-height:1.05;font-weight:400;letter-spacing:-.01em}
+  .philosophy{
+    margin-top:22px;font-family:Arial,Helvetica,sans-serif;font-size:clamp(13px,1.6vw,16px);
+    line-height:1.65;color:rgba(242,234,217,.72);
+  }
+  /* peek behind the cover */
+  .peek{
+    position:absolute;left:0;right:0;bottom:7dvh;z-index:1;text-align:center;
+    padding:0 16px;opacity:.15;pointer-events:none;
+  }
+  .peek .world-name{
+    display:block;font-size:clamp(24px,5.4vw,42px);line-height:1.35;color:var(--ivory);
+  }
+  .peek .world-tag{
+    display:block;font-family:Arial,Helvetica,sans-serif;font-size:10px;
+    letter-spacing:.4em;color:var(--amber-light);margin-top:2px;
+  }
+  /* rope line across the middle */
+  .rope{
+    position:absolute;left:0;right:0;top:var(--rope-y);height:2px;z-index:4;
+    background:linear-gradient(90deg,transparent,rgba(242,234,217,.6) 6%,rgba(242,234,217,.6) 94%,transparent);
+    will-change:transform;
+  }
+  .knot{
+    position:absolute;top:calc(var(--rope-y) - 8px);width:16px;height:16px;border-radius:50%;z-index:5;
+    border:2px solid rgba(242,234,217,.7);background:var(--ink);will-change:transform;
+  }
+  .knot.k1{left:6%}.knot.k2{left:calc(50% - 8px)}.knot.k3{right:6%}
+  /* the cover: lower half, tied to the rope, waving in wind */
+  .cover{
+    position:absolute;left:-4%;right:-4%;top:var(--rope-y);bottom:26px;z-index:3;
+    transform-origin:top center;will-change:transform,clip-path;
+    filter:drop-shadow(0 -16px 26px rgba(0,0,0,.55));
+    cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .cloth{
+    position:absolute;inset:0;overflow:hidden;
+    background:
+      repeating-linear-gradient(94deg,rgba(0,0,0,.34) 0 16px,rgba(255,230,170,.16) 16px 34px,rgba(0,0,0,.22) 34px 54px),
+      linear-gradient(180deg,#D99A2B,#B87E1E 45%,#8A5A14);
+    background-size:110px 100%,100% 100%;
+  }
+  .gust{
+    position:absolute;top:0;bottom:0;width:32%;left:0;opacity:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,243,214,.5),transparent);
+  }
+  .hole{
+    position:absolute;border-radius:50%;background:var(--ink);
+    box-shadow:0 0 0 3px rgba(255,214,140,.38),0 0 22px rgba(255,214,140,.45);
+    animation:diya 4.6s ease-in-out infinite;
+  }
+  .hole.h2{animation-delay:1.4s}.hole.h3{animation-delay:2.7s}
+  @keyframes diya{
+    0%,100%{box-shadow:0 0 0 3px rgba(255,214,140,.3),0 0 14px rgba(255,214,140,.32)}
+    50%{box-shadow:0 0 0 3px rgba(255,214,140,.5),0 0 30px rgba(255,214,140,.65)}
+  }
+  .light-slit{
+    position:absolute;left:6%;right:6%;top:calc(var(--rope-y) + 3px);height:10px;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,214,140,.34),transparent);
+    filter:blur(3px);
+  }
+  .hole.h1{left:25%;top:32%;width:15px;height:15px}
+  .hole.h2{left:67%;top:55%;width:11px;height:11px;background:#0B0F1A}
+  .hole.h3{left:83%;top:24%;width:8px;height:8px}
+  .cloth-star{
+    position:absolute;left:43%;top:72%;color:#FFF3D6;font-size:16px;
+    text-shadow:0 0 14px rgba(255,214,140,.95);
+  }
+  .soon{
+    position:absolute;left:0;right:0;top:34%;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:clamp(11px,1.8vw,14px);
+    letter-spacing:.48em;font-weight:700;color:rgba(7,9,15,.74);
+  }
+  .cooking{
+    position:absolute;left:0;right:0;top:49%;text-align:center;padding:0 20px;
+    font-size:clamp(15px,2.4vw,20px);font-style:italic;color:rgba(7,9,15,.8);
+  }
+  .foot{
+    position:absolute;left:7vw;right:7vw;bottom:44px;z-index:6;
+    display:flex;justify-content:space-between;gap:14px;
+    font-family:Arial,Helvetica,sans-serif;font-size:9px;letter-spacing:.24em;
+    font-weight:700;color:rgba(7,9,15,.62);
+  }
+  @media (max-width:640px){
+    .words{padding:6dvh 26px 0}
+    .foot{left:26px;right:26px}
+    .world{right:-16vmin;top:-14vmin}
+    .orbit{right:-21vmin;top:-19vmin}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .orbit.spin,.hole{animation:none}
+  }
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Venniverse coming soon">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="world" aria-hidden="true"></div>
+  <div class="orbit spin" id="orbit"><button class="star" id="secretStar" type="button" aria-label="A small star">✦</button></div>
+  <p class="secret" id="secretMsg" aria-live="polite">You found the first star.</p>
+
+  <section class="words">
+    <p class="domain">VENNIVERSE.COM</p>
+    <h1>Small worlds<br>for a<br>calmer mind.</h1>
+    <p class="philosophy" id="philosophy">Less stress. Less baggage. More comfort.</p>
+  </section>
+
+  <div class="peek" id="peek" aria-hidden="true">
+    <span class="world-name">The Void Space</span>
+    <span class="world-tag">RELEASE · MANIFEST</span>
+    <span class="world-name" style="margin-top:18px">Mahabharata Stories</span>
+    <span class="world-tag">450 STORIES</span>
+  </div>
+
+  <div class="rope" id="rope" aria-hidden="true"></div>
+  <div class="light-slit" aria-hidden="true"></div>
+  <span class="knot k1" aria-hidden="true"></span>
+  <span class="knot k2" aria-hidden="true"></span>
+  <span class="knot k3" aria-hidden="true"></span>
+
+  <div class="cover" id="cover" role="button" aria-label="Hold to peek behind the cover" tabindex="0">
+    <div class="cloth" id="cloth">
+      <div class="gust" id="gust"></div>
+      <span class="hole h1"></span><span class="hole h2"></span><span class="hole h3"></span>
+      <span class="cloth-star">✦</span>
+      <p class="soon">COMING&nbsp;SOON</p>
+      <p class="cooking">Something is cooking behind this cover.</p>
+      <footer class="foot">
+        <span>BY PRANEETH GANDI</span>
+        <span>ONE UNIVERSE, MANY WORLDS</span>
+      </footer>
+      <p class="hint">HOLD TO PEEK</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* quiet stars */
+  var canvas = document.getElementById('stars'), ctx = canvas.getContext('2d'), stars = [];
+  function sizeStars(){
+    canvas.width = innerWidth; canvas.height = innerHeight; stars = [];
+    var n = Math.min(220, Math.floor(innerWidth * innerHeight / 9000));
+    for (var i = 0; i < n; i++) stars.push({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height * 0.52,
+      r: Math.random() * 1.9 + 0.5, p: Math.random() * Math.PI * 2,
+      base: 0.55 + Math.random() * 0.45,
+      blink: Math.random() < 0.18,              /* only a few stars blink */
+      period: 1800 + Math.random() * 3400,      /* each blinker its own rhythm */
+      phase: Math.random()
+    });
+  }
+  sizeStars(); addEventListener('resize', sizeStars);
+  function drawStars(t){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i], a = s.base;
+      if (!reduced && s.blink){
+        var cycle = ((t / s.period) + s.phase) % 1;
+        /* blink on, then fully off for a while, like a real sky */
+        a = cycle < 0.42 ? s.base * (0.25 + 0.75 * Math.sin(cycle / 0.42 * Math.PI)) : 0.02;
+      }
+      if (a > 0.5){ /* soft halo on the brighter stars */
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,230,180,' + (a * 0.16).toFixed(3) + ')'; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,248,230,' + Math.min(1, a).toFixed(3) + ')'; ctx.fill();
+    }
+  }
+
+  /* wind: layered waves + random gusts, never a metronome */
+  var cover = document.getElementById('cover'),
+      cloth = document.getElementById('cloth'),
+      gustEl = document.getElementById('gust');
+  var gust = 0, gustTarget = 0, nextGust = performance.now() + 2500, pointerWind = 0, lastX = null;
+  var peekAmt = 0, peekTarget = 0, peekEl = document.getElementById('peek');
+  var ropeEl = document.getElementById('rope'),
+      knotEls = document.querySelectorAll('.knot'),
+      philosophyEl = document.getElementById('philosophy');
+
+  /* rope line sits exactly at the middle of the philosophy line */
+  function placeRope(){
+    var r = philosophyEl.getBoundingClientRect();
+    document.documentElement.style.setProperty('--rope-y', (r.top + r.height / 2) + 'px');
+  }
+  placeRope();
+  addEventListener('resize', placeRope);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeRope);
+
+  /* hold to peek: cover corner lifts, release and it falls back */
+  function peekOn(e){ peekTarget = 1; cover.style.cursor = 'grabbing'; if (reduced){ cover.style.transform = 'translateY(-34%)'; peekEl.style.opacity = '1'; } if (e) e.preventDefault(); }
+  function peekOff(){ peekTarget = 0; cover.style.cursor = 'grab'; if (reduced){ cover.style.transform = ''; peekEl.style.opacity = '.15'; } }
+  cover.addEventListener('pointerdown', peekOn);
+  cover.addEventListener('touchstart', peekOn, {passive:false});
+  cover.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  addEventListener('pointerup', peekOff);
+  addEventListener('pointercancel', peekOff);
+  cover.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') peekOn(e); });
+  cover.addEventListener('keyup', peekOff);
+  cover.addEventListener('blur', peekOff);
+
+  /* secret star */
+  var secretMsg = document.getElementById('secretMsg'), secretTimer = null;
+  document.getElementById('secretStar').addEventListener('click', function(){
+    secretMsg.classList.add('show');
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(function(){ secretMsg.classList.remove('show'); }, 4200);
+  });
+
+  addEventListener('pointermove', function(e){
+    if (lastX !== null) pointerWind = Math.max(-1, Math.min(1, pointerWind + (e.clientX - lastX) / 220));
+    lastX = e.clientX;
+  }, {passive:true});
+  addEventListener('touchmove', function(e){
+    var x = e.touches[0].clientX;
+    if (lastX !== null) pointerWind = Math.max(-1, Math.min(1, pointerWind + (x - lastX) / 160));
+    lastX = x;
+  }, {passive:true});
+
+  function frame(now){
+    var t = now / 1000;
+    if (now > nextGust){
+      gustTarget = (Math.random() * 2 - 1) * (0.55 + Math.random() * 0.75);
+      nextGust = now + 2200 + Math.random() * 5200;
+    }
+    gust += (gustTarget - gust) * 0.012;
+    pointerWind *= 0.965;
+    var wind = Math.sin(t * 0.55) * 0.45 + Math.sin(t * 1.35 + 1.7) * 0.28
+             + Math.sin(t * 2.9 + 0.4) * 0.12 + gust + pointerWind;
+    var sway = wind * 2.6, lift = Math.abs(wind) * 7;
+
+    /* wavy top edge (sag between knots) + wavy hem that lifts in gusts */
+    var pts = [], i, x, y;
+    for (i = 0; i <= 10; i++){
+      x = i * 10;
+      y = 2.2 + Math.sin(i * 1.9 + t * 1.6) * 1.5 + Math.sin(i * 0.9 - t * 0.8) * 1.1;
+      pts.push(x + '% ' + y.toFixed(2) + '%');
+    }
+    for (i = 10; i >= 0; i--){
+      x = i * 10;
+      y = 96 - lift * 0.55 + Math.sin(i * 1.7 - t * 2.3) * (2.2 + Math.abs(wind) * 2.4)
+        + Math.sin(i * 0.6 + t * 1.1) * 1.6;
+      pts.push(x + '% ' + y.toFixed(2) + '%');
+    }
+    peekAmt += (peekTarget - peekAmt) * 0.07;
+    cover.style.clipPath = 'polygon(' + pts.join(',') + ')';
+    cover.style.transform = 'skewX(' + sway.toFixed(2) + 'deg) translateX(' + (wind * 9).toFixed(1) + 'px)'
+      + ' translateY(' + (-peekAmt * 34).toFixed(2) + '%) rotate(' + (-peekAmt * 1.6).toFixed(2) + 'deg)';
+    /* rope + knots ride the same wind as the cover */
+    ropeEl.style.transform = 'translateY(' + (Math.sin(t * 1.5) * 2.4 + wind * 3.2).toFixed(2) + 'px)'
+      + ' rotate(' + (wind * 0.35).toFixed(3) + 'deg)';
+    for (var k = 0; k < knotEls.length; k++){
+      knotEls[k].style.transform = 'translateY('
+        + (Math.sin(t * 1.5 + k * 1.9) * 3 + wind * 4).toFixed(2) + 'px)';
+    }
+    peekEl.style.opacity = (0.15 + peekAmt * 0.85).toFixed(2);
+    peekEl.style.textShadow = '0 0 ' + (peekAmt * 26).toFixed(0) + 'px rgba(255,214,140,.85)';
+    cloth.style.backgroundPosition = (wind * 42).toFixed(1) + 'px 0, 0 0';
+    var g = Math.max(0, Math.abs(gust) - 0.35);
+    gustEl.style.opacity = Math.min(0.85, g).toFixed(2);
+    gustEl.style.transform = 'translateX(' + ((t * 26) % 340 - 40) + '%) skewX(-14deg)';
+
+    drawStars(now);
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  if (reduced){ drawStars(0); }
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
